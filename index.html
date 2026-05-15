@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowFinance Pro | Wealth Ledger</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Application Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>FlowFinance <span class="badge">Engine v1.0</span></h1>
+                <p>Enterprise grade personal ledger and capital optimization array.</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Strategic Metrics Dashboard Grid -->
+            <section class="dashboard-grid" aria-label="Financial Metrics Summary">
+                <div class="card card-balance">
+                    <h3>Net Capital Position</h3>
+                    <p id="total-balance">$0.00</p>
+                </div>
+                <div class="card card-income">
+                    <h3>Aggregated Inflows</h3>
+                    <p id="total-income">$0.00</p>
+                </div>
+                <div class="card card-expense">
+                    <h3>Operating Outflows</h3>
+                    <p id="total-expense">$0.00</p>
+                </div>
+                <div class="card card-savings">
+                    <h3>Net Retained Savings</h3>
+                    <p id="total-savings">$0.00</p>
+                    <span id="savings-rate" class="rate-indicator">0% Rate</span>
+                </div>
+            </section>
+
+            <div class="content-split">
+                <!-- Data Mutator Forms Column -->
+                <div class="control-column">
+                    <section class="form-wrapper">
+                        <h2 id="form-title">Transaction Management</h2>
+                        <form id="transaction-form" novalidate>
+                            <div class="form-group">
+                                <label for="text">Transaction Descriptor</label>
+                                <input type="text" id="text" placeholder="e.g., AWS Cloud Hosting" required maxlength="50">
+                                <span class="error-msg">Valid description required (max 50 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="amount">Capital Volume ($)</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                                <span class="error-msg">Amount must be a positive non-zero number.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Vector Direction</label>
+                                <div class="radio-segmented-control">
+                                    <label class="segment-label">
+                                        <input type="radio" name="type" value="income" checked>
+                                        <span class="segment-btn inc-btn">Inflow (Income)</span>
+                                    </label>
+                                    <label class="segment-label">
+                                        <input type="radio" name="type" value="expense">
+                                        <span class="segment-btn exp-btn">Outflow (Expense)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Allocation Classification</label>
+                                <select id="category" required>
+                                    <option value="" disabled selected>Select Allocation Category</option>
+                                    <option value="Revenue">Primary Revenue / Salary</option>
+                                    <option value="Investments">Capital Investments</option>
+                                    <option value="Fixed Operations">Rent & Operational Utilities</option>
+                                    <option value="Logistics">Logistics & Commute</option>
+                                    <option value="Subsistence">Subsistence & Food</option>
+                                    <option value="Discretionary">Discretionary Lifestyle</option>
+                                </select>
+                                <span class="error-msg">Please assign an allocation classification.</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="submit-btn" class="btn btn-primary">Commit Entry</button>
+                                <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Abort Edit</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Continuous Chronological Summary -->
+                    <section class="summary-wrapper">
+                        <h2>Monthly Run-Rate Analytics</h2>
+                        <div id="monthly-summary-container" class="summary-timeline"></div>
+                    </section>
+                </div>
+
+                <!-- Live Audit Log Column -->
+                <section class="history-wrapper">
+                    <h2>Transactional Audit Trail</h2>
+                    <div class="ledger-scroll-container">
+                        <ul id="transaction-list" class="transaction-list"></ul>
+                        <div id="empty-state" class="empty-state">
+                            <p>No operational entries parsed in current session state context.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
